@@ -20,3 +20,15 @@ resource "kubernetes_secret" "couchdb_admin" {
     erlangCookie     = data.sops_file.secrets.data.couchdb_erlang_cookie
   }
 }
+
+resource "kubernetes_secret" "obsidian_web_auth" {
+  metadata {
+    name      = "obsidian-web-auth"
+    namespace = kubernetes_namespace.obsidian.id
+  }
+
+  data = {
+    username = "benr"
+    password = data.sops_file.secrets.data.obsidian_web_password
+  }
+}

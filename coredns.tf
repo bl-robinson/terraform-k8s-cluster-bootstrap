@@ -25,6 +25,7 @@ data:
         prometheus :9153
         forward . 10.0.3.103 9.9.9.9 {
            max_concurrent 1000
+           policy sequential
         }
         cache 30
         loop
